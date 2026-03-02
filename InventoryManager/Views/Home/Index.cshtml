@@ -1,0 +1,35 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Index</title>
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="container m-3 text-center">
+        <div class="row">
+            <div class="col-6">
+                @Html.ActionLink("Students Tablosunu Görüntüle", "GetStudents");
+            </div>
+            <div class="col-6">
+                @Html.ActionLink("Lectures Tablosunu Görüntüle", "GetLectures");
+            </div>
+            <div class="col-12">
+                @Html.ActionLink("Champions Tablosunu Görüntüle", "Order");
+            </div>
+            <div class="col-12 m-2">
+                @Html.ActionLink("Search For A Student", "Search");
+            </div>
+            <div class="col-12 m-2">
+                @Html.ActionLink("AddStudent With AJAX", "AddStudentAjax");
+            </div>
+        </div>
+    </div>
+</body>
+</html>

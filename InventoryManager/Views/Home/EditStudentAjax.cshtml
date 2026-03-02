@@ -1,0 +1,54 @@
+﻿@using InventoryManager.Models
+@model Student
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>AddStudent</title>
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="container m-3">
+        <div class="row d-flex justify-content-center">
+            <div class="col-8">
+                <h1>Edit Student</h1>
+                @using (Html.BeginForm())
+                {
+                    <div class="text-bg-dark text-danger">@Html.ValidationSummary()</div>
+                    <p>Name: @Html.TextBoxFor(x => x.StudentName, new { @id = "name", @placeholder = @Model.StudentName, @class = "form-control" })</p>
+                    <p>Age: @Html.TextBoxFor(x => x.StudentAge, new { @id = "age", @placeholder = @Model.StudentAge, @class = "form-control" })</p>
+                    <p>Gpa: @Html.TextBoxFor(x => x.StudentGpa, new { @id = "gpa", @placeholder = @Model.StudentGpa, @class = "form-control" })</p>
+                    <p>
+                        Lesson: @Html.DropDownListFor(x => x.StudentLesson, new[] {new SelectListItem() { Text = "Kimya", Value= "Kimya"},
+                        new SelectListItem(){ Text = "Math", Value = "Math"}}, new { @id = "lesson", @class = "form-select", @placeholder = @Model.StudentLesson })
+                    </p>
+                    <button id="btn" type="submit" class="btn btn-outline-info">Save</button>
+                }
+            </div>
+        </div>
+    </div>
+    <script>
+        $(document).ready(function () {
+            $("#btn").click(function () {
+                var name = $("#name").val();
+                var age = $("#age").val();
+                var gpa = $("#gpa").val();
+                var lesson = $("#lesson").val();
+
+                $.ajax({
+                    url: '/Home/EditStudentAjax?StudentName=' + name + '&StudentAge=' + age + '&StudentGpa=' + gpa + '&StudentLesson=' + lesson,
+                    type: 'post',
+                    async: false,
+                    contentType: 'application/json; charset=utf-8',
+                    dataType: 'json'
+                })
+            })
+        })
+    </script>
+</body>
+</html>

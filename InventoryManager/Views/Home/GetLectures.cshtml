@@ -1,0 +1,32 @@
+﻿@using InventoryManager.Models;
+@model List<Lecture>
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>GetStudents</title>
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+    <div class=" container m-3 text-center ">
+        <div class="row  d-flex justify-content-center">
+            <div class="col-8">
+                <h1>LECTURE LIST</h1>
+                <ul class="list-group text-info m-3">
+                    @foreach (Lecture lec in Model)
+                    {
+                        <li class="list-group-item bg-black m-2 p-3">
+                            <a href="/Home/@lec.LectureName">@lec.LectureName</a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

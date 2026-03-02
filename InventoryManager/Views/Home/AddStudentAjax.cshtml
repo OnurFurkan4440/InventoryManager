@@ -1,0 +1,68 @@
+﻿@using InventoryManager.Models;
+@model Student
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>AddStudentAjax</title>
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <script src="~/Scripts/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <div class="container m-3>
+        <div class="row d-flex justify-content-center">
+            <div class="col-8">
+                <h1>Add Student</h1>
+                @using (Html.BeginForm())
+                {
+                    <div class="text-bg-dark text-danger">@Html.ValidationSummary()</div>
+                    <p>Name: @Html.TextBoxFor(x => x.StudentName, new { @id = "studentName", @class = "form-control", @placeholder = "StudentName..." })</p>
+                    <p>Age: @Html.TextBoxFor(x => x.StudentAge, new { @id = "studentAge", @class = "form-control", @placeholder = "StudentAge..." })</p>
+                    <p>Gpa: @Html.TextBoxFor(x => x.StudentGpa, new { @id = "studentGpa", @class = "form-control", @placeholder = "StudentGpa..." })</p>
+                    <p>
+                        Lesson: @Html.DropDownListFor(x => x.StudentLesson, new[] { new SelectListItem() {Text = "Kimya" , Value="Kimya"},
+                        new SelectListItem(){Text = "Math", Value="Math"}}, new { @id = "studentLesson", @class = "form-select", @placeholder = "StudentLesson..." })
+                    </p>
+                }
+                <button id="btn" type="submit" class="btn btn-outline-info">Add Student</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        $(document).ready(function () {
+            $("#btn").click(function () {
+                var name = $("#studentName").val();
+                var age = $("#studentAge").val();
+                var gpa = $("#studentGpa").val();
+                var lesson = $("#studentLesson").val();
+
+                console.log(name);
+                console.log(age);
+                console.log(gpa);
+                console.log(lesson);
+
+                $.ajax({
+                    type: 'post',
+                    url: '/Home/AddStudentAjax?studentName=' + name + '&studentAge=' + age + '&studentGpa=' + gpa + '&studentLesson=' + lesson,
+                    dataType: 'json',
+                    async: false,
+                    contentType: 'charset=utf-8',
+                    success: function (data) {
+                        alert(data.StudentName + " added succesfull!!!")
+                    },
+                    error: function (data) {
+                        if (data.success == false) {
+                            alert("Something has gone wrong!!!")
+                        }
+                    }
+                })
+            })
+        })
+    </script>
+</body>
+</html>

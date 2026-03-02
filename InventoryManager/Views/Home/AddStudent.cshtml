@@ -1,0 +1,38 @@
+﻿@using InventoryManager.Models
+@model Student
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>AddStudent</title>
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="container m-3">
+        <div class="row d-flex justify-content-center">
+            <div class="col-8">
+                <h1>Add Student</h1>
+                @using (Html.BeginForm())
+                {
+                    <div class="text-bg-dark text-danger">@Html.ValidationSummary()</div>
+
+                    <p>Name: @Html.TextBoxFor(x => x.StudentName, new { @class = "form-control" })</p>
+                    <p>Age: @Html.TextBoxFor(x => x.StudentAge, new { @class = "form-control" })</p>
+                    <p>Gpa: @Html.TextBoxFor(x => x.StudentGpa, new { @class = "form-control" })</p>
+                    <p>
+                        Lesson: @Html.DropDownListFor(x => x.StudentLesson, new[] { new SelectListItem(){Text = "Kimya", Value="Kimya"},
+                                new SelectListItem() { Text = "Math", Value="Math"}}, new { @class = "form-select" })
+                    </p>
+                    <button type="submit" class="btn btn-outline-info">Save</button>
+                }
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

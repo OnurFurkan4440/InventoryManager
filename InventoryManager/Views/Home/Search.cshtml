@@ -1,0 +1,67 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Search</title>
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <script src="~/Scripts/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <div class="text-center m-3">
+        <h3> Welcome To The Searching Page.</h3>
+        <div class="container">
+            <div class="row d-flex justify-content-center">
+                <div class="col-6">
+                    <div>
+                        <input required placeholder="Student Name..." type="text" name="tookStudent" id="tookStudent" class="form-control m-3" />
+                        <button type="submit" id="btn" name="btn" class="btn btn-outline-dark w-25">Search</button>
+                    </div>
+                </div>
+            </div>
+            <hr />
+            <div class="row d-flex justify-content-center">
+                <div class="col-6 ">
+                    <div id="paste"> </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        $(document).ready(function () {
+            $("#btn").click(function () {
+                {
+                    var name = $("#tookStudent").val();
+                    console.log("1" + name + "1");
+
+                    $.ajax({
+                        url: '/Home/Search?studentName=' + name,
+                        type: 'post',
+                        contentType: "charset=utf-8",
+                        async: false,
+                        dataType: 'json',
+                        success: function (data) {
+                            $("#paste").html(
+                                `<ul>
+                                    <li>${data.StudentName}</li>
+                                    <li>${data.StudentAge}</li>
+                                    <li>${data.StudentGpa}</li>
+                                    <li>${data.StudentLesson}</li>
+                                 </ul>`
+                            )
+                        },
+                        error: function (data) {
+                            alert("Bizde hata olmaz ustaa o yüzden bu mesajı hiç görmicen")
+                        }
+                    })
+                }
+            })
+        })
+    </script>
+</body>
+</html>
